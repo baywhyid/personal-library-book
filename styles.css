@@ -1,0 +1,25 @@
+:root {
+    --header1-font: 'Playfair Display', Lato, sans-serif;
+    --paragraph: "Plus Jakarta Sans", sans-serif;
+}
+*, ::before, ::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    background-color: blanchedalmond;
+    min-height: 100vh;
+}
+.body-container {
+    
+}
+h1 {
+    font-family: var(--header1-font);
+    font-weight: 150;
+}
+#main-content-container {
+    display: grid;
+    border: 1px solid black;
+    min-height: 70vh;
+}
