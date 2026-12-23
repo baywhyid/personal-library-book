@@ -1,6 +1,14 @@
 :root {
     --header1-font: 'Playfair Display', Lato, sans-serif;
     --paragraph: "Plus Jakarta Sans", sans-serif;
+    --padding-badge: 0 0.4em 0  0.4em;
+    --isReadColor: #2f4d0e;
+    --bgIsReadColor:  #c4dcb2;
+    --whisColor: #55306e;
+    --bgWhisColor: #ddc2ec;
+    --badge-radius: 2em;
+    --card-radius: 0.625em;
+    --card-pading: 0.3125rem 0.5625rem;
 }
 *, ::before, ::after {
     margin: 0;
@@ -11,8 +19,11 @@ body {
     background-color: blanchedalmond;
     min-height: 100vh;
 }
-.body-container {
-    
+.site-header {
+    display: flex;
+}
+.logo-icon {
+    transform: translateY(0.55em);
 }
 h1 {
     font-family: var(--header1-font);
@@ -20,6 +31,49 @@ h1 {
 }
 #main-content-container {
     display: grid;
-    border: 1px solid black;
+    grid: 1fr 1fr;
     min-height: 70vh;
 }
+.card-book {
+  display: flex;
+  position: relative;
+  background-color: #feedd2;
+  border: 1px solid #ecd9b8;
+  border-radius: var(--card-radius);
+  box-shadow: 0 2px 10px rgba(146, 104, 52, 0.12);
+  color: #3f2d20;
+  margin: 0.2em;
+  padding: var(--card-pading);
+  
+}
+.card-wrap {
+    display: flex;
+    flex-direction: column;
+}
+.cover-img {
+  width: 90px;
+  height: 135px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.status-badge {
+  width: fit-content;
+  position: absolute;
+}
+.done-badge {
+  background: var(--bgIsReadColor);
+  color: var(--isReadColor);
+  padding: var(--padding-badge);
+  border-radius: var(--badge-radius);
+}
+.wishlist-badge {
+  background: var(--bgWhisColor);
+  color: var(--whisColor);
+  padding: var(--padding-badge);
+  border-radius: var(--badge-radius);
+}
+.on-progress-badge { 
+  background: #f3d193; 
+  color: #7c4a08;
+ }
