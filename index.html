@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>LibBooks</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght@100..900&family=Edu+VIC+WA+NT+Hand:wght@400..700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
@@ -22,16 +22,17 @@
         </header>
         <div class="sub-header">
             <div class="info-bar">
-                <p>xx selesai</p>
-                <p>xx sedang di-baca</p>
+                <p>Total buku: <span id="book-total"></span></p>
+                <p>Selesai: <span id="total-done"></span></p>
+                <p>sedang di-baca: <span id="total-in-read"></span></p>
             </div>
             <input type="text" class="search-bar">
         </div>
         <div class="progress-bar-container">
-            <button class="progress-togle">Semua</button>
-            <button class="progress-togle">Selesai</button>
-            <button class="progress-togle">Sedang Di-Baca</button>
-            <button class="progress-togle">Wishlist</button>
+            <button class="progress-togle" id="allTab">Semua</button>
+            <button class="progress-togle" id="doneTab">Selesai</button>
+            <button class="progress-togle" id="readTab">Sedang Di-Baca</button>
+            <button class="progress-togle" id="wishlistTab">Wishlist</button>
         </div>
         <main id="main-content-container">
            

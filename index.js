@@ -1,4 +1,12 @@
-const collectionContainer = document.getElementById("main-content-container")
+const collectionContainer = document.getElementById("main-content-container");
+const allTab = document.querySelectorAll(".progress-togle");
+const totalDone = document.getElementById("total-done");
+const totalInRead = document.getElementById("total-in-read");
+const bookTotal = document.getElementById("book-total");
+
+
+/*Some variables writen using words both Indonesian and English,
+as my English language is not good enough.*/
 const buku = [
   {
     id: 1,
@@ -8,7 +16,7 @@ const buku = [
     rating: 5,
     halaman: 352,
     cover: "cover/atomic-habits.jpg",
-    catatan: "Sistem lebih penting dari tujuan."
+    catatan: "Mulai sesuatu dari hal kecil, jangan nunggu sempurna"
   },
   {
     id: 2,
@@ -18,70 +26,102 @@ const buku = [
     rating: null,
     halaman: 144,
     cover: "cover/animal-farm.jpg",
+    catatan: "Belum dibeli"
+  },
+  {
+    id: 3,
+    judul: "Deep Work",
+    penulis: "Cal Newport",
+    status: "sedang di-baca",
+    rating: 3,
+    halaman: null,
+    cover: "cover/deep-work.jpg",
     catatan: ""
   }
 ];
 
-function onDisplay(buku) {
-    for(let i = 0; i < buku.length; i++) {
-        const cardBook = document.createElement("div");
-        cardBook.className = "card-book";
 
-        collectionContainer.appendChild(cardBook);
+function onDisplay(daftar) {
+  collectionContainer.innerHTML = "";
 
-        const cardWrap = document.createElement("div");
-        cardWrap.className = "card-wrap";
+  for (let i = 0; i < daftar.length; i++) {
+    const cardBook = document.createElement("div");
+    cardBook.className = "card-book";
 
-        const bookTitle = document.createElement("h2");
-        bookTitle.className = "book-title";
-        const author = document.createElement("p");
-        author.className = "author";
-        const rating = document.createElement("p");
-        rating.className = "book-rating"
-        const status = document.createElement("p");
-        status.className = "status-badge"
-        const notes = document.createElement("p");
-        const sinopsis = document.createElement("p");
-        const totalPage = document.createElement("p");
-        totalPage.className = "total-page";
-        const coverImg = document.createElement("img");
-        coverImg.className = "cover-img";
+    const cardWrap = document.createElement("div");
+    cardWrap.className = "card-wrap";
 
-        cardWrap.append(bookTitle, author, rating);
-        cardBook.append(coverImg, cardWrap, status);
+    const bookTitle = document.createElement("h2");
+    bookTitle.className = "book-title";
+    const author = document.createElement("p");
+    author.className = "author";
+    const rating = document.createElement("p");
+    rating.className = "book-rating";
+    const status = document.createElement("p");
+    status.className = "status-badge";
+    const notes = document.createElement("p");
+    const coverImg = document.createElement("img");
+    coverImg.className = "cover-img";
 
-        coverImg.src = buku[i].cover;
-        bookTitle.textContent = buku[i].judul;
-        author.textContent = buku[i].penulis;
-        
-        if (buku[i].rating == null) {
-          rating.textContent = "☆☆☆☆☆";
-        }
-        else {
-          rating.textContent = "★".repeat(buku[i].rating) + "☆".repeat(5 - buku[i].rating);
-        };
+    cardWrap.append(bookTitle, author, rating, notes);
+    cardBook.append(coverImg, cardWrap, status);
+    collectionContainer.appendChild(cardBook);
 
-        const collectionStatus = buku[i].status;
+    coverImg.src = daftar[i].cover;
+    coverImg.alt = daftar[i].judul;
+    bookTitle.textContent = daftar[i].judul;
+    author.textContent = daftar[i].penulis;
+    notes.textContent = daftar[i].catatan;
 
-        if(collectionStatus.toLowerCase() === "selesai") {
-          status.className = "done-badge";
-          status.textContent = "Selesai";
-        }
-        else if(collectionStatus.toLowerCase() === "wishlist") {
-          status.className = "wishlist-badge";
-          status.textContent = "Whislist";
-        }
-        else if(collectionStatus.toLowerCase() === "onProgress") {
-          status.className = "on-progress-badge";
-          status.textContent = "Sedang Dibaca"
-        }
+    if (daftar[i].rating == null) {
+      rating.textContent = "☆☆☆☆☆";
+    } else {
+      rating.textContent = "★".repeat(daftar[i].rating) + "☆".repeat(5 - daftar[i].rating);
     }
+
+    const collectionStatus = daftar[i].status.toLowerCase();
+
+    if (collectionStatus === "selesai") {
+      status.classList.add("done-badge");
+      status.textContent = "Selesai";
+    } else if (collectionStatus === "wishlist") {
+      status.classList.add("wishlist-badge");
+      status.textContent = "Wishlist";
+    } else if (collectionStatus === "sedang di-baca") {
+      status.classList.add("on-progress-badge");
+      status.textContent = "Sedang Di-baca";
+    }
+  }
 }
 
+function saringStatus(statusDipilih) {
+  const hasil = [];
+  for (let i = 0; i < buku.length; i++) {
+    if (statusDipilih === "Semua" || buku[i].status.toLowerCase() === statusDipilih.toLowerCase()) {
+      hasil.push(buku[i]);
+    }
+  }
+  onDisplay(hasil);
+}
 
+for (let i = 0; i < allTab.length; i++) {
+  allTab[i].addEventListener("click", function (e) {
+    saringStatus(e.target.textContent.trim());
+  });
+}
 
+//calculate book that's has been completed
+const completedBook = buku.filter(b => b.status.toLowerCase() === "selesai");
+const completedBookTotal = completedBook.length;
+totalDone.textContent = completedBookTotal;
 
+//calculate book that's not done
+const onReadBook = buku.filter(b => b.status.toLowerCase() === "sedang di-baca");
+const onReadBookTotal = onReadBook.length;
+totalInRead.textContent = onReadBookTotal;
 
-
+//calculate total book in array
+const totalBook = buku.length;
+bookTotal.textContent = totalBook;
 
 onDisplay(buku);
