@@ -110,6 +110,28 @@ for (let i = 0; i < allTab.length; i++) {
   });
 }
 
+let testvar = 0;
+const filterBar = document.getElementById("filter-bar");
+
+function filterBook(bookfilter) {
+  const kata = bookfilter.trim().toLowerCase();
+  const result = [];
+  for (let i = 0; i < buku.length; i++) {
+    if (buku[i].judul.trim().toLowerCase().includes(kata) || buku[i].penulis.trim().toLowerCase().includes(kata)) {
+      result.push(buku[i])
+    }
+  }
+  onDisplay(result);
+
+  if (onDisplay(result).length === 0) {
+    console.log(testvar++)
+  }
+}
+
+filterBar.addEventListener("input", function (e) {
+  filterBook(e.target.value);
+});
+
 //calculate book that's has been completed
 const completedBook = buku.filter(b => b.status.toLowerCase() === "selesai");
 const completedBookTotal = completedBook.length;
@@ -121,7 +143,6 @@ const onReadBookTotal = onReadBook.length;
 totalInRead.textContent = onReadBookTotal;
 
 //calculate total book in array
-const totalBook = buku.length;
-bookTotal.textContent = totalBook;
+
 
 onDisplay(buku);
