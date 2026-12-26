@@ -37,6 +37,86 @@ const buku = [
     halaman: null,
     cover: "cover/deep-work.jpg",
     catatan: ""
+  },
+  {
+    id: 4,
+    judul: "The Psychology of Money",
+    penulis: "Morgan Housel",
+    status: "selesai",
+    rating: null,
+    halaman: null,
+    cover: "cover/pschology-money.jpg",
+    catatan: ""
+  },
+  {
+    id: 5,
+    judul: "Seni untuk Bersikap Bodo Amat",
+    penulis: "Mark Manson",
+    status: "selesai",
+    rating: null,
+    halaman: null,
+    cover: "cover/notgivingfuck.jpg",
+    catatan: ""
+  },
+  {
+    id: 6,
+    judul: "Man's Search for Meaning",
+    penulis: "Viktor E. Frankl",
+    status: "sedang di-baca",
+    rating: null,
+    halaman: null,
+    cover: "cover/mans-search-for-mean.jpg",
+    catatan: ""
+  },
+  {
+    id: 7,
+    judul: "The Alchemist",
+    penulis: "Paulo Coelho",
+    status: "selesai",
+    rating: null,
+    halaman: null,
+    cover: "cover/The Alchemist.jpg",
+    catatan: ""
+  },
+  {
+    id: 8,
+    judul: "The Old Man and the Sea",
+    penulis: "Ernest Hemingway",
+    status: "selesai",
+    rating: null,
+    halaman: null,
+    cover: "cover/oldman.jpg",
+    catatan: ""
+  },
+  {
+    id: 9,
+    judul: "The Almanack of Naval Ravikant",
+    penulis: "Eric Jorgenson",
+    status: "selesai",
+    rating: null,
+    halaman: null,
+    cover: "cover/navalravikant.jpg",
+    catatan: ""
+  },
+  {
+    id: 10,
+    judul: "Meditations",
+    penulis: "Marcus Aurelius",
+    status: "wishlist",
+    rating: null,
+    halaman: null,
+    cover: "cover/meditations.jpg",
+    catatan: "Belum dibeli"
+  },
+  {
+    id: 11,
+    judul: "Sapiens",
+    penulis: "Yuval Noah Harari",
+    status: "wishlist",
+    rating: null,
+    halaman: null,
+    cover: "cover/sapiens.jpg",
+    catatan: "Belum dibeli"
   }
 ];
 
