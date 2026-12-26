@@ -105,7 +105,7 @@ const buku = [
     status: "wishlist",
     rating: null,
     halaman: null,
-    cover: "cover/meditations.jpg",
+    cover: "cover/Meditations.jpg",
     catatan: "Belum dibeli"
   },
   {
