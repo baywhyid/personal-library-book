@@ -40,9 +40,66 @@ const buku = [
   }
 ];
 
+//searching filter
+const filterBar = document.getElementById("filter-bar");
 
-function onDisplay(daftar) {
+function filterBook(bookfilter) {
+  const kata = bookfilter.trim().toLowerCase();
+  const result = [];
+  for (let i = 0; i < buku.length; i++) {
+    if (buku[i].judul.trim().toLowerCase().includes(kata) || buku[i].penulis.trim().toLowerCase().includes(kata)) {
+      result.push(buku[i]);
+    }
+  }
+  onDisplay(result, kata);
+}
+
+filterBar.addEventListener("input", function (e) {
+  filterBook(e.target.value);
+});
+
+////
+
+function highlightText(element, teks, kata) {
+  element.innerHTML = "";
+
+  if (!kata) {
+    element.textContent = teks;
+    return;
+  }
+
+  const posisi = teks.toLowerCase().indexOf(kata);
+
+  if (posisi === -1) {
+    element.textContent = teks;
+    return;
+  }
+
+  const sebelum = document.createTextNode(teks.slice(0, posisi));
+  const cocok = document.createElement("mark");
+  cocok.textContent = teks.slice(posisi, posisi + kata.length);
+  const sesudah = document.createTextNode(teks.slice(posisi + kata.length));
+
+  element.append(sebelum, cocok, sesudah);
+}
+
+////
+
+//show object to HTML element
+function onDisplay(daftar, kata) {
   collectionContainer.innerHTML = "";
+
+  if (daftar.length === 0) {
+    const pesan = document.createElement("p");
+    pesan.className = "pesan-kosong";
+    pesan.textContent = "";
+    const textSpan = document.createElement("span");
+    textSpan.className = "notFoundMark";
+    textSpan.textContent = kata;
+    pesan.append("Gaada kata ", textSpan, " disini");
+    collectionContainer.appendChild(pesan);
+    return;
+  }
 
   for (let i = 0; i < daftar.length; i++) {
     const cardBook = document.createElement("div");
@@ -69,8 +126,11 @@ function onDisplay(daftar) {
 
     coverImg.src = daftar[i].cover;
     coverImg.alt = daftar[i].judul;
-    bookTitle.textContent = daftar[i].judul;
-    author.textContent = daftar[i].penulis;
+
+
+    highlightText(bookTitle, daftar[i].judul, kata);
+    highlightText(author, daftar[i].penulis, kata);
+
     notes.textContent = daftar[i].catatan;
 
     if (daftar[i].rating == null) {
@@ -94,6 +154,7 @@ function onDisplay(daftar) {
   }
 }
 
+//tab function
 function saringStatus(statusDipilih) {
   const hasil = [];
   for (let i = 0; i < buku.length; i++) {
@@ -110,28 +171,6 @@ for (let i = 0; i < allTab.length; i++) {
   });
 }
 
-let testvar = 0;
-const filterBar = document.getElementById("filter-bar");
-
-function filterBook(bookfilter) {
-  const kata = bookfilter.trim().toLowerCase();
-  const result = [];
-  for (let i = 0; i < buku.length; i++) {
-    if (buku[i].judul.trim().toLowerCase().includes(kata) || buku[i].penulis.trim().toLowerCase().includes(kata)) {
-      result.push(buku[i])
-    }
-  }
-  onDisplay(result);
-
-  if (onDisplay(result).length === 0) {
-    console.log(testvar++)
-  }
-}
-
-filterBar.addEventListener("input", function (e) {
-  filterBook(e.target.value);
-});
-
 //calculate book that's has been completed
 const completedBook = buku.filter(b => b.status.toLowerCase() === "selesai");
 const completedBookTotal = completedBook.length;
@@ -143,6 +182,8 @@ const onReadBookTotal = onReadBook.length;
 totalInRead.textContent = onReadBookTotal;
 
 //calculate total book in array
+const totalBook = buku.length;
+bookTotal.textContent = totalBook;
 
 
 onDisplay(buku);

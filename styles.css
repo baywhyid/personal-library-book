@@ -6,9 +6,12 @@
     --bgIsReadColor:  #c4dcb2;
     --whisColor: #55306e;
     --bgWhisColor: #ddc2ec;
-    --badge-radius: 2em;
+    --badge-radius: 0.5em;
     --card-radius: 0.625em;
     --card-pading: 0.3125rem 0.5625rem;
+    --border-small: 3px;
+    --toggle-radius: 999px;
+    --toggle-padding: 0.45rem 0.9rem;
 }
 *, ::before, ::after {
   margin: 0;
@@ -88,3 +91,56 @@ h1 {
   padding: var(--padding-badge);
   border-radius: var(--badge-radius);
  }
+.mark {
+  background-color: #86efac;
+  color: #14532d;
+  border-radius: 3px;
+  padding: 0 2px;
+}
+.notFoundMark {
+  background-color: #f8d7da;
+  color: #842029;
+  padding: 0 2px;
+  border: var(--border-small)
+}
+.progress-bar-container {
+  display: flex;
+  gap: 0.4rem;
+  padding-bottom: 0.25rem;
+}
+.progress-togle {
+  cursor: pointer;
+  font-family: inherit;
+  padding: var(--toggle-padding);
+  font-size: 0.9rem;
+  border: 1px solid #c9a86a;
+  border-radius: var(--toggle-radius);
+  background-color: transparent;
+  color: #5b4632;
+  transition: background-color 0.15s ease, color 15s ease;
+  white-space: nowrap;
+}
+.progress-togle:hover {
+  background-color: #f3e3c3;
+  color: #3d2c1e;
+}
+#filter-bar {
+  width: 100%;
+  max-width: 25rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #3d2c1e;
+  background-color: #fffaf0;
+  border: 1px solid #c9a86a;
+  border-radius: var(--toggle-radius);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#filter-bar::placeholder {
+  color: #a68b64;
+}
+#filter-bar:focus {
+  border-color: #8a6d3b;
+  box-shadow: 0 0 0 3px rgba(242, 193, 78, 0.35);
+}
