@@ -33,7 +33,7 @@ const buku = [
     judul: "Deep Work",
     penulis: "Cal Newport",
     status: "sedang di-baca",
-    rating: 3,
+    rating: 4,
     halaman: null,
     cover: "cover/deep-work.jpg",
     catatan: ""
@@ -43,7 +43,7 @@ const buku = [
     judul: "The Psychology of Money",
     penulis: "Morgan Housel",
     status: "selesai",
-    rating: null,
+    rating: 5,
     halaman: null,
     cover: "cover/pschology-money.jpg",
     catatan: ""
@@ -53,7 +53,7 @@ const buku = [
     judul: "Seni untuk Bersikap Bodo Amat",
     penulis: "Mark Manson",
     status: "selesai",
-    rating: null,
+    rating: 5,
     halaman: null,
     cover: "cover/notgivingfuck.jpg",
     catatan: ""
@@ -66,14 +66,14 @@ const buku = [
     rating: null,
     halaman: null,
     cover: "cover/mans-search-for-mean.jpg",
-    catatan: ""
+    catatan: "Belum selesai"
   },
   {
     id: 7,
     judul: "The Alchemist",
     penulis: "Paulo Coelho",
     status: "selesai",
-    rating: null,
+    rating: 5,
     halaman: null,
     cover: "cover/The Alchemist.jpg",
     catatan: ""
@@ -83,7 +83,7 @@ const buku = [
     judul: "The Old Man and the Sea",
     penulis: "Ernest Hemingway",
     status: "selesai",
-    rating: null,
+    rating: 4,
     halaman: null,
     cover: "cover/oldman.jpg",
     catatan: ""
@@ -93,7 +93,7 @@ const buku = [
     judul: "The Almanack of Naval Ravikant",
     penulis: "Eric Jorgenson",
     status: "selesai",
-    rating: null,
+    rating: 4,
     halaman: null,
     cover: "cover/navalravikant.jpg",
     catatan: ""
