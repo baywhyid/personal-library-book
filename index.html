@@ -16,17 +16,24 @@
 <body>
     <div class="body-container">
         <header class="site-header">
+        <div class="logo-title">
         <svg class="logo-icon" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3f2d20" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2z"/>
         <path d="M12 6v14"/></svg>
-        <h1>MY KOLEKSI GWEH</h1>
+        <h1>Book libs</h1>
+        </div>
+        <div class="info-bar">
+         <p>Total buku: <span id="book-total"></span></p>
+         <p>Selesai: <span id="total-done"></span></p>
+         <p>sedang di-baca: <span id="total-in-read"></span></p>
+        </div>
         </header>
         <div class="sub-header">
-            <div class="info-bar">
-                <p>Total buku: <span id="book-total"></span></p>
-                <p>Selesai: <span id="total-done"></span></p>
-                <p>sedang di-baca: <span id="total-in-read"></span></p>
-            </div>
+             <div class="quote-card">
+               <blockquote id="quote-text">
+               </blockquote>
+               <p id="quote-source"></p>
+             </div>
             <input type="text" class="filter-bar-class" id="filter-bar" placeholder="Cari judul atau penulis...">
         </div>
         <div class="progress-bar-container">
@@ -39,7 +46,7 @@
            
         </main>
         <footer class="footer-class">
-            <p>test</p>
+            <p>Semua penilaian bersifat personal dan ★ rendah bukan berarti buku buruk, mungkin otak ku ga nyampe</p>
         </footer>
     </div>
     <script src="index.js" defer></script>

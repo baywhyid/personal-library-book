@@ -23,6 +23,7 @@
 @media (max-width: 480px) {
   body {
     max-width: 25rem;
+    margin: 0 auto;
   }
   .progress-togle {
     padding: 0.35rem 0.6rem;
@@ -58,6 +59,12 @@
     justify-content: center;
     flex-direction: column;
 }
+.info-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
 }
 /*Between 480px and 768px*/
 @media (min-width: 481px) and (max-width: 767px) {
@@ -83,6 +90,12 @@ body {
     padding: 0.4rem 0.75rem;
     font-size: 0.85rem;
   }
+.info-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
 }
 /*Responsive dekstop above 768px*/
 @media (min-width: 768px) {
@@ -116,5 +129,20 @@ body {
   }
   .progress-bar-container {
     justify-content: space-around;
+  }
+  .info-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  }
+  .quote-card {
+    margin: 0 auto;
+  }
+  .quote-card blockquote {
+  font-size: 1.5rem;
+  font-family: Lora;
+  font-style: italic;
+  line-height: 1.45;
   }
 }

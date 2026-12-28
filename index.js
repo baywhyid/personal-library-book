@@ -176,7 +176,17 @@ function onDisplay(daftar, kata) {
     const textSpan = document.createElement("span");
     textSpan.className = "notFoundMark";
     textSpan.textContent = kata;
-    pesan.append("Gaada kata ", textSpan, " disini");
+    pesan.append("Kata ", textSpan, " tidak ditemukan, coba cari yang lain!");
+    const restrictedElement = document.createElement("span");
+    restrictedElement.className = "restricted-word";
+    pesan.appendChild(restrictedElement);
+    const restrictedWord = ["kontol", "babi", "memek", "tolol", "anjing", "bangsat"];
+
+const keyword = textSpan.textContent.toLowerCase();
+
+if (restrictedWord.some(word => keyword.includes(word))) {
+  restrictedElement.textContent = "RAIMU KAYAK";
+}
     collectionContainer.appendChild(pesan);
     return;
   }
@@ -267,3 +277,36 @@ bookTotal.textContent = totalBook;
 
 
 onDisplay(buku);
+
+//quote
+const quotes = [
+  { teks: "Carilah kekayaan, bukan uang atau status. Kekayaan adalah aset yang menghasilkan selagi kamu tidur.", sumber: "The Almanack of Naval Ravikant" },
+  { teks: "Manusia tidak dibuat untuk kalah. Manusia bisa dihancurkan, tapi tidak bisa dikalahkan.", sumber: "The Old Man and the Sea" },
+  { teks: "Kamu tidak naik ke level tujuanmu. Kamu jatuh ke level sistemmu.", sumber: "Atomic Habits" },
+  { teks: "Melakukan sesuatu dengan baik lebih sulit daripada mengatakannya dengan baik.", sumber: "The Psychology of Money" },
+  { teks: "Keinginan akan pengalaman yang lebih positif adalah pengalaman yang negatif.", sumber: "Seni untuk Bersikap Bodo Amat" },
+  { teks: "Saat kamu benar-benar menginginkan sesuatu, seluruh alam semesta berkonspirasi membantumu.", sumber: "The Alchemist" },
+  { teks: "Kita takut kehilangan apa yang kita miliki, entah itu nyawa kita atau harta dan milik kita. Tapi ketakutan itu menguap saat kita paham bahwa kisah hidup kita dan sejarah dunia ditulis oleh tangan yang sama.", sumber: "The Alchemist"},
+  { teks: "Tidak ada yang bisa menghancurkan baja, kecuali karatnya sendiri dan begitu pula manusia", sumber: "Source: trust me bro"},
+];
+
+let indeksQuote = 0;
+const elemenQuote = document.getElementById("quote-text");
+const elemenSumber = document.getElementById("quote-source");
+
+function tampilkanQuote() {
+  elemenQuote.textContent = quotes[indeksQuote].teks;
+  elemenSumber.textContent = quotes[indeksQuote].sumber;
+}
+
+function gantiQuote() {
+  elemenQuote.style.opacity = 0;
+  setTimeout(function () {
+    indeksQuote = (indeksQuote + 1) % quotes.length;
+    tampilkanQuote();
+    elemenQuote.style.opacity = 1;
+  }, 600);
+}
+
+tampilkanQuote();
+setInterval(gantiQuote, 8000);
