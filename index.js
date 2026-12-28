@@ -288,6 +288,7 @@ const quotes = [
   { teks: "Saat kamu benar-benar menginginkan sesuatu, seluruh alam semesta berkonspirasi membantumu.", sumber: "The Alchemist" },
   { teks: "Kita takut kehilangan apa yang kita miliki, entah itu nyawa kita atau harta dan milik kita. Tapi ketakutan itu menguap saat kita paham bahwa kisah hidup kita dan sejarah dunia ditulis oleh tangan yang sama.", sumber: "The Alchemist"},
   { teks: "Tidak ada yang bisa menghancurkan baja, kecuali karatnya sendiri dan begitu pula manusia", sumber: "Source: trust me bro"},
+  { teks: "Jika terkadang kamu merasa bodoh, jelek, tidak berguna dan sampah, maka perasaanmu benar", sumber: "Hamba allah"},
 ];
 
 let indeksQuote = 0;
